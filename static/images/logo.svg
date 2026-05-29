@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="shieldGrad" cx="50%" cy="35%" r="65%">
+      <stop offset="0%"   stop-color="#00CC00"/>
+      <stop offset="100%" stop-color="#004400"/>
+    </radialGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#00AA00" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#00AA00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Glow circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#glowGrad)"/>
+
+  <!-- Shield body -->
+  <path d="M100 18 L162 46 L162 104 C162 140 134 168 100 182 C66 168 38 140 38 104 L38 46 Z"
+        fill="url(#shieldGrad)" stroke="#00AA00" stroke-width="2" filter="url(#softGlow)"/>
+
+  <!-- Shield inner highlight -->
+  <path d="M100 30 L152 54 L152 104 C152 134 128 158 100 170 C72 158 48 134 48 104 L48 54 Z"
+        fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Eye outline -->
+  <ellipse cx="100" cy="96" rx="34" ry="22" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+
+  <!-- Eye whites -->
+  <ellipse cx="100" cy="96" rx="33" ry="21" fill="rgba(255,255,255,0.07)"/>
+
+  <!-- Iris -->
+  <circle cx="100" cy="96" r="13" fill="#0f0f0f" stroke="#00EE00" stroke-width="2"/>
+
+  <!-- Pupil -->
+  <circle cx="100" cy="96" r="6" fill="#00CC00" opacity="0.9"/>
+
+  <!-- Pupil highlight -->
+  <circle cx="103" cy="93" r="2.2" fill="white" opacity="0.6"/>
+
+  <!-- EAR scan lines — two short horizontal ticks on each side of eye -->
+  <line x1="58"  y1="96" x2="66"  y2="96" stroke="#00EE00" stroke-width="2" stroke-linecap="round"/>
+  <line x1="134" y1="96" x2="142" y2="96" stroke="#00EE00" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Top & bottom eye blink markers -->
+  <line x1="100" y1="68" x2="100" y2="74" stroke="#00EE00" stroke-width="2" stroke-linecap="round"/>
+  <line x1="100" y1="118" x2="100" y2="124" stroke="#00EE00" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bottom text strip on shield -->
+  <rect x="60" y="148" width="80" height="18" rx="4" fill="rgba(0,0,0,0.35)"/>
+  <text x="100" y="161" text-anchor="middle" font-family="monospace" font-size="9.5"
+        font-weight="700" letter-spacing="2" fill="#00CC00">SAFEDRIVE</text>
+</svg>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrive — Stay Alert. Drive Safe.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/png" href="/static/images/logo.svg">
+</head>
+
+<body>
+
+  <nav class="land-nav">
+    <div class="land-logo">
+      <img src="/static/images/logo.svg" alt="SafeDrive" class="logo-img">
+      SAFE<strong>DRIVE</strong>
+    </div>
+    <div class="land-nav-links">
+      <a href="#how" class="btn-ghost">How It Works</a>
+      <a href="#features" class="btn-ghost">Features</a>
+      <a href="/dashboard" class="btn-primary">Open Dashboard →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <img src="/static/images/logo.svg" alt="SafeDrive" class="hero-logo">
+
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Real-time · Browser-based · No install · No login required
+      </div>
+
+      <h1 class="hero-title">
+        Never Fall Asleep<br><span>at the Wheel</span> Again
+      </h1>
+
+      <p class="hero-sub">
+        SafeDrive uses AI-powered eye tracking to monitor driver alertness in real time.
+        The moment drowsiness is detected, a loud alarm fires and the screen flashes red — keeping you and everyone on
+        the road safe.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/dashboard" class="btn-hero solid">Start Monitoring Free →</a>
+        <a href="#how" class="btn-hero outline">See How It Works</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="eye-card open">
+          <div class="eye-svg">👁</div>
+          <div class="eye-lbl">EYE STATE</div>
+          <div class="eye-ear">EAR 0.31</div>
+          <div class="eye-bar">
+            <div class="eye-bar-fill"></div>
+          </div>
+        </div>
+        <div class="eye-card" style="background:var(--bg3);border-color:var(--green3)">
+          <div class="eye-svg" style="color:var(--green);font-size:1.4rem">✓ AWAKE</div>
+          <div class="eye-lbl" style="margin-top:.3rem">STATUS</div>
+          <div style="width:80px;height:5px;background:var(--green);border-radius:3px;margin-top:.3rem;opacity:.6">
+          </div>
+        </div>
+        <div class="eye-card closed">
+          <div class="eye-svg">😴</div>
+          <div class="eye-lbl">EYE STATE</div>
+          <div class="eye-ear">EAR 0.09</div>
+          <div class="eye-bar">
+            <div class="eye-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num danger">328,000</div>
+        <div class="stat-label">drowsy-driving crashes reported annually in the United States</div>
+        <div class="stat-source">SOURCE: NHTSA 2023</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num danger">6,400+</div>
+        <div class="stat-label">people die every year in the US due to drowsy driving accidents</div>
+        <div class="stat-source">SOURCE: AAA Foundation</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">91%</div>
+        <div class="stat-label">of drowsy driving fatalities occur between midnight and 6 AM</div>
+        <div class="stat-source">SOURCE: NTSB Report</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Three steps between you and a safer road</h2>
+      <p class="section-sub">SafeDrive runs entirely in your browser. No app to install, no account needed.</p>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <div class="how-icon">📷</div>
+          <div class="how-title">Camera Captures Your Face</div>
+          <div class="how-text">Your device's front-facing camera streams live video in the browser. No video is ever
+            sent to our servers — all processing stays on your device.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <div class="how-icon">🧠</div>
+          <div class="how-title">AI Analyses Eye Openness</div>
+          <div class="how-text">MediaPipe Face Mesh maps 468 facial landmarks every frame. The Eye Aspect Ratio (EAR)
+            formula detects exactly how open or closed your eyes are in real time.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <div class="how-icon">🔔</div>
+          <div class="how-title">Alarm Fires Immediately</div>
+          <div class="how-text">If EAR drops below 0.22 for 20+ consecutive frames, a loud alarm sounds and the screen
+            flashes red. The alarm stops only after your eyes stay open for 2 full seconds.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features"
+    style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">Everything you need to stay safe</h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Real-Time Detection</div>
+          <div class="feature-text">30fps eye tracking with sub-second alert response. No lag between drowsiness onset
+            and alarm.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-title">100% Private</div>
+          <div class="feature-text">All face detection happens in your browser. No video or images leave your device.
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Session History</div>
+          <div class="feature-text">Every drowsiness event is logged locally with timestamp, EAR score, and closure
+            duration.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔊</div>
+          <div class="feature-title">2-Stage Alarm</div>
+          <div class="feature-text">Loud two-tone chirp alarm combined with full-screen red flash. Impossible to sleep
+            through.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">Works on Any Device</div>
+          <div class="feature-text">Fully responsive design. Use it on your phone, tablet, or laptop mounted in your
+            vehicle.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <div class="feature-title">No Login Required</div>
+          <div class="feature-text">Open the dashboard and go. No account, no email, no password needed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAC comparison -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-tag">Why It Matters</div>
+      <h2 class="section-title">Drowsy driving is as dangerous as drunk driving</h2>
+      <p class="section-sub" style="margin-bottom:2rem">Being awake for 18 hours impairs you the same as a blood alcohol
+        level of 0.05%. After 24 hours, impairment equals 0.10% BAC — legally drunk in every country.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px">
+        <div style="padding:1.2rem;border:1px solid var(--border);border-radius:var(--r);background:var(--bg3)">
+          <div style="color:var(--red);font-size:1.5rem;font-weight:800;margin-bottom:.4rem">18 hrs awake</div>
+          <div style="font-size:.82rem;color:var(--gray)">=&nbsp;0.05% BAC equivalent impairment</div>
+        </div>
+        <div style="padding:1.2rem;border:1px solid var(--border);border-radius:var(--r);background:var(--bg3)">
+          <div style="color:var(--red);font-size:1.5rem;font-weight:800;margin-bottom:.4rem">24 hrs awake</div>
+          <div style="font-size:.82rem;color:var(--gray)">=&nbsp;0.10% BAC — legally drunk everywhere</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-inner">
+      <div class="section-tag" style="text-align:center">Get Started</div>
+      <h2 class="section-title" style="text-align:center">Open the dashboard and start now</h2>
+      <p class="section-sub" style="text-align:center;margin:0 auto 2rem">No account needed. Just open the dashboard,
+        allow your camera, and SafeDrive starts protecting you immediately.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="/dashboard" class="btn-hero solid">Open Dashboard →</a>
+        <a href="/cautions" class="btn-hero outline">Read Safety Info</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="land-footer">
+    <span>© 2025 SafeDrive. Built for road safety.</span>
+    <span>MediaPipe Face Mesh · Flask · EAR Algorithm · No login required</span>
+  </footer>
+
+</body>
+
+</html>

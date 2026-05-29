@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrive — Cautions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/png" href="/static/images/logo.svg">
+</head>
+
+<body>
+
+  {% with active='cautions' %}
+  {% include 'sidebar.html' %}
+  {% endwith %}
+
+  <div class="app-topbar">
+    <div class="topbar-title">Cautions &amp; Dangers</div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="page-header">
+      <div class="page-header-title">Drowsy &amp; Drunk Driving Dangers</div>
+      <div class="page-header-sub">Critical safety information every driver must know</div>
+    </div>
+
+    <!-- Hero warning -->
+    <div class="cautions-hero">
+      <div class="cautions-hero-icon">🚨</div>
+      <div>
+        <div class="cautions-hero-title">Drowsy Driving Kills</div>
+        <div class="cautions-hero-text">
+          The NHTSA estimates 91,000 police-reported crashes involve drowsy drivers annually in the US alone.
+          These result in approximately 50,000 injuries and nearly 800 deaths per year — and experts believe
+          the true number is significantly higher because drowsiness is severely under-reported as a crash cause.
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-alert-row">
+      <div class="stat-alert-tile">
+        <div class="stat-alert-num">328K</div>
+        <div class="stat-alert-label">Drowsy driving crashes<br>reported annually in the US</div>
+      </div>
+      <div class="stat-alert-tile">
+        <div class="stat-alert-num">6,400+</div>
+        <div class="stat-alert-label">Deaths per year<br>due to drowsy driving</div>
+      </div>
+      <div class="stat-alert-tile">
+        <div class="stat-alert-num">91%</div>
+        <div class="stat-alert-label">Of fatalities occur<br>between midnight and 6 AM</div>
+      </div>
+    </div>
+
+    <div class="cautions-grid">
+
+      <div class="danger-card">
+        <div class="danger-card-title"><span>⚠️</span> Warning Signs of Drowsiness</div>
+        <div class="danger-list">
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Frequent yawning or rubbing your eyes repeatedly
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Difficulty keeping your eyes focused or open
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Daydreaming — your mind wanders and you miss exits
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Drifting from your lane or hitting rumble strips
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Slow reaction time — the car in front brakes and you react late
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Not remembering the last few kilometres you drove
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Head bobbing or microsleep episodes under 30 seconds
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Feeling restless, irritable, or unusually aggressive
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-card">
+        <div class="danger-card-title"><span>🍺</span> Alcohol &amp; Driving — The Real Impact</div>
+        <div class="danger-list">
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">0.02% BAC:</strong> Reduced ability to
+            track moving objects, divided attention impaired
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">0.05% BAC:</strong> Reduced
+            coordination, harder to steer, slowed emergency response
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">0.08% BAC:</strong> Legal limit in
+            most countries — reaction time 2× slower
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">0.10% BAC:</strong> Slurred speech,
+            poor coordination — equivalent to 24 hrs no sleep
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">0.15% BAC:</strong> Far less vehicle
+            control, major loss of balance
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Alcohol + fatigue — each multiplies the other's impairment
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Even 1 drink makes drowsiness significantly worse
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-card">
+        <div class="danger-card-title"><span>🔬</span> Drowsy Driving = Drunk Driving</div>
+        <div class="danger-list">
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">17 hours awake</strong> = 0.05% BAC
+            equivalent impairment
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">24 hours awake</strong> = 0.10% BAC —
+            legally drunk in every jurisdiction
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Sleep-deprived drivers have the same crash risk as drunk drivers
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Microsleep at 100 km/h = travelling up to 833 metres with eyes closed
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Unlike alcohol, there is no roadside test for drowsiness
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div>Caffeine only masks drowsiness for 30–60 minutes
+          </div>
+        </div>
+      </div>
+
+      <div class="danger-card">
+        <div class="danger-card-title"><span>🎯</span> Who Is Most at Risk</div>
+        <div class="danger-list">
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">Night shift workers</strong> — driving
+            home after a long shift is extremely high risk
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">Commercial truck drivers</strong> —
+            long monotonous highway driving triggers microsleep
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">Young drivers (18–25)</strong> — most
+            likely to drive while sleep-deprived
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">People with sleep disorders</strong> —
+            untreated sleep apnoea massively increases risk
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">Medication users</strong> —
+            antihistamines and sedatives impair alertness
+          </div>
+          <div class="danger-item">
+            <div class="danger-item-dot"></div><strong style="color:var(--white)">Long distance drivers</strong> —
+            monotonous roads reduce stimulation and accelerate fatigue
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
+      <div class="safe-card">
+        <div class="safe-card-title"><span>✅</span> If You Feel Drowsy — Do This</div>
+        <div class="safe-list">
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Pull over at the nearest safe location immediately
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Take a 15–20 minute nap — even a short sleep dramatically improves
+            alertness
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Drink a caffeinated drink before your nap — caffeine kicks in as you wake
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Get fresh air — open the window or step outside for 5 minutes
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Swap with another driver if possible
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Never push through — arriving late is always better than not arriving
+          </div>
+        </div>
+      </div>
+      <div class="safe-card">
+        <div class="safe-card-title"><span>🚫</span> Drunk Driving — Never Acceptable</div>
+        <div class="safe-list">
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Never drive after consuming any alcohol — even one drink impairs judgment
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Always designate a sober driver before any social event
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Use a ride-hailing app — far cheaper than a DUI penalty or medical bill
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Never let a friend drive drunk — take their keys, call them a cab
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Eating food does not sober you up — only time reduces blood alcohol
+          </div>
+          <div class="safe-item">
+            <div class="safe-item-dot"></div>Penalties: license suspension, fines up to $10,000, imprisonment
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">SafeDrive · Safety data sourced from NHTSA, AAA Foundation, NTSB</footer>
+
+  </div>
+  </div>
+
+  <script src="/static/js/nav.js"></script>
+</body>
+
+</html>

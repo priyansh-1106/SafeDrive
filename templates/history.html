@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrive — History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/png" href="/static/images/logo.svg">
+</head>
+
+<body>
+
+  {% with active='history' %}
+  {% include 'sidebar.html' %}
+  {% endwith %}
+
+  <div class="app-topbar">
+    <div class="topbar-title">Session History</div>
+    <div class="topbar-right">
+      <button class="btn-ghost" id="exportBtn" style="font-size:.75rem" onclick="exportCSV()">Export CSV ↗</button>
+      <button class="btn-ghost" id="clearBtn" style="font-size:.75rem;color:var(--red)" onclick="clearHistory()">Clear
+        All</button>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="page-header">
+      <div class="page-header-title">Alert History</div>
+      <div class="page-header-sub">All drowsiness alerts logged this browser session · stored in localStorage</div>
+    </div>
+
+    <!-- Summary -->
+    <div class="history-summary" style="margin-bottom:1.2rem">
+      <div class="card">
+        <div class="card-label">TOTAL ALERTS</div>
+        <div class="card-value big" id="sumTotal">0</div>
+      </div>
+      <div class="card">
+        <div class="card-label">AVG EAR AT ALERT</div>
+        <div class="card-value mono" id="sumAvgEar">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">AVG CLOSURE</div>
+        <div class="card-value mono" id="sumAvgDur">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">LONGEST CLOSURE</div>
+        <div class="card-value mono" id="sumMaxDur">—</div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;flex-wrap:wrap">
+      <span style="font-family:var(--mono);font-size:.7rem;color:var(--gray)">FILTER:</span>
+      <button class="filter-btn active" data-f="all" onclick="applyFilter('all')">All</button>
+      <button class="filter-btn" data-f="critical" onclick="applyFilter('critical')">Critical</button>
+      <button class="filter-btn" data-f="high" onclick="applyFilter('high')">High</button>
+      <button class="filter-btn" data-f="low" onclick="applyFilter('low')">Low</button>
+      <span style="margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--gray)" id="recCount"></span>
+    </div>
+
+    <!-- Table -->
+    <div class="log-panel">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date &amp; Time</th>
+              <th>EAR Score</th>
+              <th>Closure Duration</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody id="histBody">
+            <tr class="tbl-empty">
+              <td colspan="5">No alerts recorded yet. Start a session on the Dashboard.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">SafeDrive · History stored in browser localStorage</footer>
+
+  </div>
+  </div>
+
+  <style>
+    .filter-btn {
+      padding: .28rem .8rem;
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--gray);
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-gl);
+    }
+  </style>
+
+  <script src="/static/js/nav.js"></script>
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "safedrive_alerts";
+    let allRows = [];
+    let activeFilter = "all";
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) { return []; }
+    }
+
+    function sevLabel(dur) {
+      if (dur >= 3) return { cls: "sev-crit", txt: "CRITICAL" };
+      if (dur >= 1.5) return { cls: "sev-hi", txt: "HIGH" };
+      return { cls: "sev-lo", txt: "LOW" };
+    }
+
+    function computeSummary(rows) {
+      document.getElementById("sumTotal").textContent = rows.length || "0";
+      if (!rows.length) {
+        ["sumAvgEar", "sumAvgDur", "sumMaxDur"].forEach(id => {
+          document.getElementById(id).textContent = "—";
+        });
+        return;
+      }
+      const avgEar = rows.reduce((s, r) => s + r.ear, 0) / rows.length;
+      const avgDur = rows.reduce((s, r) => s + r.dur, 0) / rows.length;
+      const maxDur = Math.max(...rows.map(r => r.dur));
+      document.getElementById("sumAvgEar").textContent = avgEar.toFixed(4);
+      document.getElementById("sumAvgDur").textContent = avgDur.toFixed(2) + "s";
+      document.getElementById("sumMaxDur").textContent = maxDur.toFixed(2) + "s";
+    }
+
+    function renderTable(rows) {
+      document.getElementById("recCount").textContent = rows.length + " records";
+      const body = document.getElementById("histBody");
+      if (!rows.length) {
+        body.innerHTML = '<tr class="tbl-empty"><td colspan="5">No alerts match this filter.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((r, i) => {
+        const s = sevLabel(r.dur);
+        return `<tr class="row-alert">
+      <td>${rows.length - i}</td>
+      <td>${r.time}</td>
+      <td>${r.ear.toFixed(4)}</td>
+      <td>${r.dur.toFixed(2)}s</td>
+      <td><span class="sev-pill ${s.cls}">${s.txt}</span></td>
+    </tr>`;
+      }).join("");
+    }
+
+    function applyFilter(f) {
+      activeFilter = f;
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.f === f);
+      });
+      let filtered = allRows;
+      if (f === "critical") filtered = allRows.filter(r => r.dur >= 3);
+      else if (f === "high") filtered = allRows.filter(r => r.dur >= 1.5 && r.dur < 3);
+      else if (f === "low") filtered = allRows.filter(r => r.dur < 1.5);
+      renderTable(filtered);
+    }
+
+    function exportCSV() {
+      if (!allRows.length) { alert("No data to export."); return; }
+      const lines = ["#,datetime,ear_score,closure_duration_s,severity"];
+      allRows.forEach((r, i) => {
+        const sev = sevLabel(r.dur).txt;
+        lines.push(`${i + 1},"${r.time}",${r.ear.toFixed(4)},${r.dur.toFixed(2)},${sev}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = Object.assign(document.createElement("a"), {
+        href: URL.createObjectURL(blob),
+        download: "safedrive_history.csv",
+      });
+      a.click();
+    }
+
+    function clearHistory() {
+      if (!confirm("Delete all alert history? This cannot be undone.")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      allRows = [];
+      computeSummary([]);
+      renderTable([]);
+    }
+
+    allRows = loadFromStorage();
+    computeSummary(allRows);
+    renderTable(allRows);
+  </script>
+</body>
+
+</html>

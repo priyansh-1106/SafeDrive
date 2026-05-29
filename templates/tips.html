@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrive — Safe Driving Tips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/png" href="/static/images/logo.svg">
+</head>
+
+<body>
+
+  {% with active='tips' %}
+  {% include 'sidebar.html' %}
+  {% endwith %}
+
+  <div class="app-topbar">
+    <div class="topbar-title">Safe Driving Tips</div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="page-header">
+      <div class="page-header-title">Expert Safe Driving Advice</div>
+      <div class="page-header-sub">Evidence-based tips to keep you and everyone on the road safe</div>
+    </div>
+
+    <div
+      style="padding:1.2rem 1.4rem;border:1px solid var(--green3);border-radius:var(--r2);background:linear-gradient(135deg,rgba(0,80,0,.15),rgba(0,50,0,.08));margin-bottom:1.5rem;display:flex;gap:1rem;align-items:center">
+      <div style="font-size:2.2rem">💚</div>
+      <div>
+        <div style="font-size:1rem;font-weight:700;color:var(--green);margin-bottom:.3rem">Your safety is the priority
+        </div>
+        <div style="font-size:.85rem;color:var(--gray);line-height:1.65">No destination is worth your life. These tips
+          are compiled from road safety experts, sleep science researchers, and traffic safety organisations to give you
+          the best chance of arriving safe every time.</div>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>😴</span> Before You Drive</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Get 7–8 hours of sleep the night before any long drive. Sleep debt cannot be
+            made up in a single night.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Avoid driving between 2 AM and 6 AM — your circadian rhythm hits its lowest
+            alertness point during these hours.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>Check all medications before driving. Antihistamines, painkillers, and sedatives
+            can severely impair you.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Eat a light meal. Heavy meals trigger a post-meal energy dip that makes
+            drowsiness much worse.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>Plan your route in advance. Knowing where you are going reduces cognitive load
+            and stress during the drive.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>🚗</span> During the Drive</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Take a break every 2 hours or every 200 km. Step out and walk for at least 5
+            minutes.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Keep the cabin cool. A warm interior accelerates drowsiness. Open a window or
+            use the AC.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>Stay hydrated. Mild dehydration causes fatigue. Drink water regularly.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Use SafeDrive — enable the camera on this app every time you drive, especially
+            on long or night trips.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>Maintain conversation with passengers — social engagement keeps your brain
+            stimulated and alert.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>🛣️</span> Long Distance Driving</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Share driving duties whenever possible. Swap drivers every 2 hours to prevent
+            accumulated fatigue.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Schedule your drive to avoid peak drowsiness windows: 2–6 AM and 1–4 PM
+            (post-lunch dip).
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>The nap + caffeine technique: drink a coffee, then immediately take a 20-minute
+            nap. You wake as the caffeine kicks in.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Listen to engaging audio: podcasts, audiobooks, or upbeat music.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>Never rely on rumble strips as your safety net. By the time you hit them you
+            have already had a microsleep.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>🌙</span> Night Driving</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Dim your dashboard lights. Bright instruments reduce your eyes' ability to adapt
+            to the dark road ahead.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Use high beams on rural roads — you have more reaction time when you see hazards
+            earlier.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>Watch for eye glare from oncoming traffic. Look toward the left lane edge
+            instead of directly at headlights.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Increase your following distance by 2–3 seconds at night. Reaction time
+            decreases significantly after 10 PM.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>Avoid sedating food and drinks after 8 PM before a night drive. Warm milk, heavy
+            carbs, and alcohol are the worst.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>🔔</span> After SafeDrive Fires an Alert</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Do not dismiss the alarm and continue driving. The alert means you have already
+            experienced dangerous drowsiness.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Signal and pull over at the next safe opportunity — a lay-by, service station,
+            or car park.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>Turn the engine off completely before napping. You can accidentally press the
+            accelerator in your sleep.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Set a phone alarm for 20 minutes. Sleeping longer causes sleep inertia — more
+            grogginess when you wake.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>After your nap, walk around the car twice, drink water, and wait 5 minutes
+            before resuming driving.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-section">
+        <div class="tip-section-hdr"><span>⚙️</span> Vehicle &amp; Technology</div>
+        <div class="tip-list">
+          <div class="tip-item">
+            <div class="tip-num">1</div>Check if your car has Lane Departure Warning or Driver Attention Monitoring —
+            use it as a backup to SafeDrive.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">2</div>Keep your windshield clean inside and out. A dirty windshield causes eye strain
+            which accelerates fatigue.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">3</div>Mount your device at eye level so SafeDrive's camera can see your full face
+            without neck strain.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">4</div>Ensure adequate cabin lighting for night driving — the camera works best with a
+            soft light on your face.
+          </div>
+          <div class="tip-item">
+            <div class="tip-num">5</div>Service your seat for correct posture — slouching restricts blood flow and
+            accelerates drowsiness.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div
+      style="margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3)">
+      <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--gray2);margin-bottom:.4rem">
+        LEGAL NOTE</div>
+      <div style="font-size:.8rem;color:var(--gray);line-height:1.65">In many jurisdictions, causing an accident while
+        knowingly driving drowsy can be treated as criminal negligence. SafeDrive helps you stay compliant with your
+        legal duty of care to other road users.</div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">SafeDrive · Tips from NHTSA, AAA, NHS, and road safety researchers</footer>
+
+  </div>
+  </div>
+
+  <script src="/static/js/nav.js"></script>
+</body>
+
+</html>

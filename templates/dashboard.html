@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrive — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/png" href="/static/images/logo.svg">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <div class="red-flash" id="redFlash"></div>
+
+  {% with active='dashboard' %}
+  {% include 'sidebar.html' %}
+  {% endwith %}
+
+  <div class="alert-banner" id="alertBanner">
+    <span>⚠</span>
+    <span>DROWSINESS DETECTED — PULL OVER SAFELY AND REST</span>
+    <span>⚠</span>
+  </div>
+
+  <div class="app-topbar">
+    <div class="topbar-title">Drowsiness Monitor</div>
+    <div class="topbar-right">
+      <div class="status-pill" id="globalPill">
+        <span class="pulse"></span>
+        <span id="pillText">STARTING...</span>
+      </div>
+      <button class="btn-ghost" id="resetBtn" style="font-size:.75rem">Reset Session</button>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="page-header">
+      <div class="page-header-title">Live Detection</div>
+      <div class="page-header-sub">Real-time drowsiness monitoring · EAR threshold 0.22 · Alert at 20 consecutive closed
+        frames</div>
+    </div>
+
+    <!-- Video + stats -->
+    <div class="dash-grid" style="margin-bottom:1.2rem">
+
+      <div class="video-panel">
+        <div class="panel-hdr">
+          <span class="panel-hdr-label">LIVE FEED</span>
+          <div class="rec-pill"><span class="rec-dot"></span>REC</div>
+        </div>
+        <div class="video-wrap">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="canvas"></canvas>
+          <div class="vid-corner tl"></div>
+          <div class="vid-corner tr"></div>
+          <div class="vid-corner bl"></div>
+          <div class="vid-corner br"></div>
+          <div class="scan-bar"></div>
+          <div class="vid-lbl" id="vidLbl">STARTING...</div>
+        </div>
+        <div id="camError" class="cam-error" style="display:none">
+          Camera access denied. Allow camera permission and refresh.
+        </div>
+      </div>
+
+      <div class="stats-col">
+
+        <div class="card" style="position:relative;overflow:hidden">
+          <div class="status-glow" id="statusGlow"></div>
+          <div class="card-label">DRIVER STATUS</div>
+          <div class="card-value big" id="driverStatus">STARTING</div>
+          <div class="card-sub" id="driverSub">Initializing camera...</div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-label">EYE STATE</div>
+            <div class="card-value" id="eyeState">—</div>
+          </div>
+          <div class="card">
+            <div class="card-label">FACE DETECTED</div>
+            <div class="card-value" id="faceDetected">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem">
+            <span class="card-label" style="margin:0">EYE ASPECT RATIO</span>
+            <span style="font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--green)"
+              id="earValue">0.000</span>
+          </div>
+          <div class="ear-track">
+            <div class="ear-fill" id="earBar"></div>
+            <div class="ear-thresh"></div>
+          </div>
+          <div class="ear-legend">
+            <span>0.00</span>
+            <span class="thresh-lbl">▲ 0.22 threshold</span>
+            <span>0.45</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">EYE CLOSURE DURATION</div>
+          <div class="card-value mono" style="font-size:2rem" id="closureDur">0.0s</div>
+          <div class="dur-track">
+            <div class="dur-fill" id="durBar"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Metric strip -->
+    <div class="metric-strip" style="margin-bottom:1.2rem">
+      <div class="metric-tile">
+        <div class="metric-label">TOTAL ALERTS</div>
+        <div class="metric-val" id="alertCount">0</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">LONGEST CLOSURE</div>
+        <div class="metric-val mono" id="longestClose">0.0s</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">FRAMES PROCESSED</div>
+        <div class="metric-val mono" id="frameCount">0</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">DETECTION FPS</div>
+        <div class="metric-val mono" id="fpsVal">0</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">SESSION UPTIME</div>
+        <div class="metric-val mono" id="uptime">00:00</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">ALARM</div>
+        <div class="metric-val off" id="alarmStatus">OFF</div>
+      </div>
+    </div>
+
+    <!-- Session log -->
+    <div class="log-panel">
+      <div class="log-panel-hdr">
+        <span class="log-panel-hdr-title">Session Alert Log</span>
+        <span class="log-panel-hdr-sub">Last 10 events · resets on refresh</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Time</th>
+              <th>EAR Score</th>
+              <th>Closure Duration</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody id="logBody">
+            <tr class="tbl-empty">
+              <td colspan="5">No alerts this session.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="app-footer">SafeDrive · MediaPipe Face Mesh · EAR Threshold 0.22 · Alert after 20 frames</footer>
+
+  </div><!-- /main-content -->
+  </div><!-- /app-wrap -->
+
+  <script src="/static/js/nav.js"></script>
+  <script src="/static/js/detector.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<div class="app-wrap" id="appWrap">
+
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="/static/images/logo.svg" alt="logo" class="sb-logo">
+      <span class="sb-title">SAFE<strong>DRIVE</strong></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sb-group-label">Monitor</div>
+      <a href="/dashboard" class="sb-link {% if active=='dashboard' %}active{% endif %}">
+        <span class="sb-link-icon">🛡</span> Dashboard
+      </a>
+      <a href="/history" class="sb-link {% if active=='history' %}active{% endif %}">
+        <span class="sb-link-icon">📊</span> History
+      </a>
+
+      <div class="sb-group-label" style="margin-top:.6rem">Safety</div>
+      <a href="/cautions" class="sb-link {% if active=='cautions' %}active{% endif %}">
+        <span class="sb-link-icon">⚠️</span> Cautions
+      </a>
+      <a href="/tips" class="sb-link {% if active=='tips' %}active{% endif %}">
+        <span class="sb-link-icon">💡</span> Safe Driving Tips
+      </a>
+
+      <div class="sb-group-label" style="margin-top:.6rem">Info</div>
+      <a href="/" class="sb-link">
+        <span class="sb-link-icon">🏠</span> Home
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
